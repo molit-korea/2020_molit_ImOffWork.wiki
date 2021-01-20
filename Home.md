@@ -670,6 +670,107 @@ plot_OD_traffic_by_time(card_df, by='weekofyear', y_col='TRFC_STF', title='주�
 </code>
 </pre>
 
+![](https://user-images.githubusercontent.com/38639197/105140477-1e087180-5b3b-11eb-8e7f-08eb55446295.png)
+
+* 주 단위로 살펴볼 때, 2019년의 경우 6주차 경, 2020년의 경우 4주차 경에 설(구정) 연휴로 인해 통행인원이 급감한 모습을 보임.
+* 이는 해당 기간에 통행인원이 증가한 발권 OD 데이터와 상반되는 움직임으로, 연휴 기간에는 고향 방문 등 시/도간 장거리 이동이 증가하고 통근 등 시/도 내의 단거리 이동은 감소하기 때문인 것으로 판단됨
+* 2019년에는 어린이날 대체휴일 등이 포함된 19주차(5월 6일 이후)에 통행 인원이 전주 대비 감소함. 마찬가지로, 2020년에도 증가 추세이던 통행 인원이 황금연휴가 포함된 18주차(4월 27일 이후)에 전주 대비 소폭 감소함
+* 결국, 연휴기간 등 생활 패턴이 변하는 특수한 시기에 교통카드 이용 통행인원이 감소하는 반복적 패턴이 확인됨
+
+* 발권 OD 데이터에서는 전국적인 대규모 집단감염이 발생하기 직전인 7주차와 18주차에 전주 대비 통행량이 급증했음. 그러나 교통카드 OD 데이터에서는 대규모 집단감염 발생시기 직전 특이한 동향이 발견되지는 않음.
+
+### 4-2. 지역별 분석 - 특정 시/도에서 전국 각 지역으로 이동한 통행량
+
+<pre>
+<code>
+show_infection_case('Shincheonji Church')
+print('\n')
+tmp_traffic_df = plot_traffic_by_sido(card_df, from_sido='대구광역시', date_range=['2020-01-01', '2020-06-01'], title='2020년 1~5월 시도별 대구발 통행량 (천 명)', divide_num=1000)
+</code>
+</pre>
+
+![](https://user-images.githubusercontent.com/38639197/105140636-56a84b00-5b3b-11eb-9c6c-c476eabf6903.png)
+
+* **대구에서 발생한 신천지 집단감염 사태는 경상남/북도와 경기도 지역으로 전파**가 높게 일어남
+* 교통카드 OD 데이터에서 **대구발 통행량은 경상남/북도에 집중**되어 있음. 주로 단거리 이동량이 반영된 데이터이기 때문에 경기도를 향한 교통량은 반영되지 않음
+
+<pre>
+<code>
+show_infection_case('Cheongdo Daenam Hospital')
+print('\n')
+tmp_traffic_df = plot_traffic_by_sido(card_df, from_sido='경상북도', date_range=['2020-01-01', '2020-06-01'], title='2020년 1~5월 시도별 경북발 통행량 (천 명)', divide_num=1000)
+</code>
+</pre>
+
+![](https://user-images.githubusercontent.com/38639197/105140768-88211680-5b3b-11eb-85fb-e4fb98d5aa63.png)
+
+* **경상북도에서 발생한 청도대남병원 집단감염 사태는 대구와 부산 지역으로 전파**가 일어남
+* 교통카드 OD 데이터에서 **경북발 통행량은 압도적으로 대구 지역에 집중**되어 있음.
+
+
+<pre>
+<code>
+for case in ['Itaewon Clubs', 'Richway', 'Guro-gu Call Center', 'Geumcheon-gu rice milling machine manufacture']:
+  show_infection_case(case)
+print('\n')
+tmp_traffic_df = plot_traffic_by_sido(card_df, from_sido='서울특별시', date_range=['2020-01-01', '2020-06-01'], title='2020년 1~5월 시도별 서울발 통행량 (천 명)', divide_num=1000)
+</code>
+</pre>
+
+![](https://user-images.githubusercontent.com/38639197/105140928-bd2d6900-5b3b-11eb-983e-7a409e196467.png)
+
+![](https://user-images.githubusercontent.com/38639197/105141011-d9c9a100-5b3b-11eb-824c-f4866aaa0566.png)
+
+* **서울에서 발생한 집단감염 사태들은 같은 수도권에 속하는 경기/인천 지역에 더해 충청권과 강원도로 전파가** 빈번하게 일어남
+* 교통카드 OD 데이터에서 **서울발 통행량 상위 5위가 해당 지역과 일치**함
+
+<pre>
+<code>
+show_infection_case('Coupang Logistics Center')
+print('\n')
+tmp_traffic_df = plot_traffic_by_sido(card_df, from_sido='경기도', date_range=['2020-01-01', '2020-06-01'], title='2020년 1~5월 시도별 경기발 통행량 (천 명)', divide_num=1000)
+</code>
+</pre>
+
+![](https://user-images.githubusercontent.com/38639197/105141135-08e01280-5b3c-11eb-992a-5e86624f20a8.png)
+
+* **경기도에서 발생한 쿠팡 물류센터 집단감염 사태는 수도권 내에서 전파**가 집중됨
+* 교통카드 OD 데이터에서 **경기발 통행량 상위 2개 도시가 서울과 인천으로 일치**함
+
+<pre>
+<code>
+show_infection_case('Door-to-door sales in Daejeon')
+print('\n')
+tmp_traffic_df = plot_traffic_by_sido(card_df, from_sido='대전광역시', date_range=['2020-01-01', '2020-06-01'], title='2020년 1~5월 시도별 대전발 통행량 (천 명)', divide_num=1000)
+</code>
+</pre>
+
+![](https://user-images.githubusercontent.com/38639197/105141235-3200a300-5b3c-11eb-897a-0eff14ac554f.png)
+
+* **대전에서 발생한 방문판매 업체 집단감염 사태는 충청남도와 전라북도 지역으로 전파**가 높게 일어남
+* 교통카드 OD 데이터에서 **대전발 통행량 상위 3위 안에 충청남북도가 포함**되어 있음. 다만 통행량이 가장 높게 나타난 세종시의 경우 관련 확진자가 발생하지는 않았음
+
+
+![](https://icon-library.net/images/insight-icon/insight-icon-27.jpg)
+
+### 교통카드 OD 데이터 분석 - 소결론
+
+* 교통카드 데이터는 주로 단거리 이동 통행량이 반영된 데이터로 추정됨
+* **통근, 통학 등 보다 일상적인 단거리 이동량이 높게 반영된 만큼, 발권 OD 데이터에 비해 코로나19 탄력성, 즉 코로나19로 인한 통행인원 변화량이 더 적은 것으로 나타남**
+
+* 시기별 분석 및 지역별 분석 내용을 종합하여 볼 때, 교통카드 OD 데이터는 전국 단위의 코로나 대확산 선행지표로는 타당성이 다소 부족하다고 판단됨
+* 다만 수도권, 경상권과 같이 **생활권이 밀접하고 거리가 가까운 지역들의 코로나 확산 선행지표로는 의미**가 있는 것으로 판단됨. 지역 간 코로나 전파 위험성을 판단할 때 발권 OD 데이터를 보완하는 용도로 적합해 보임
+
+## 5. DSRC 데이터 분석
+
+* 하이패스 차량단말기(OBU,RF형식)가 장착된 차량이 노변 기지국(RSE)을 통과할 때 수집된 데이터로, 차량의 경로 및 속도 등의 차량 통행패턴 정보 반영
+* 날짜별로 각 차량(OBU_ID)의 첫 기록과 마지막 기록을 추출해 압축 저장한 데이터셋 사용 → **날짜별 각 차량의 출발 지역과 도착 지역 정보**
+* 시간범위 : 2019년 1~5월, 2020년 1~5월 (10개월 간)
+
+### 5-1. 시기별 분석 - 연도별/월별/주차별 합산 통행량
+
+
+
 <pre>
 <code>
 </code>
