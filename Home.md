@@ -656,7 +656,19 @@ plot_OD_traffic_by_time(card_df, by='month', y_col='TRFC_STF', title='월별 합
 </code>
 </pre>
 
+![](https://user-images.githubusercontent.com/38639197/105140344-e4376b00-5b3a-11eb-8594-146e321ba65a.png)
 
+
+* 월별 합산 통행인원 추이를 살펴보면, 2019년에는 방학 등으로 인해 1~2월 통행인원이 감소했다가 개학시즌이 지나면서 대폭 증가하는 추세를 보임
+* 반면 2020년에는 코로나19 대확산으로 인해 오프라인 등교가 연기 또는 취소되면서, 3월 통행인원이 기간 내 최저치를 기록함
+* 코로나19 확산세가 진정되면서, 2020년 3~5월 사이 통행인원은 300백만 명에서 366백만 명으로 전년보다 빠른 속도로 상승하는 추세임. 그러나 돌이켜볼 때 이는 이후 이태원 집단감염 등 추가적인 집단 감염의 불씨가 되었음
+
+<pre>
+<code>
+# 주차별 통행량 시각화
+plot_OD_traffic_by_time(card_df, by='weekofyear', y_col='TRFC_STF', title='주차별 합산 통행인원', figsize=(20, 6))
+</code>
+</pre>
 
 <pre>
 <code>
