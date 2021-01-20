@@ -769,14 +769,497 @@ tmp_traffic_df = plot_traffic_by_sido(card_df, from_sido='대전광역시', date
 
 ### 5-1. 시기별 분석 - 연도별/월별/주차별 합산 통행량
 
+<pre>
+<code>
+# 연도별 합산 통행량 시각화
+plot_OD_traffic_by_time(dsrc_df, by='year', y_col='가상OBU_ID_COUNT', date_col='기준일자', title='연도별 합산 통행량', figsize=(5,6))
+</code>
+</pre>
+
+![](https://user-images.githubusercontent.com/38639197/105141829-134edc00-5b3d-11eb-9e93-c29c8c0b4c06.png)
+
+* 2019년 대비 2020년에 통행량이 2.2% 증가
+* 발권 OD 데이터, 교통카드 OD 데이터와 같이 대중교통 수단과는 다르게 오히려 소폭 증가
+* **코로나의 확산으로 인하여 다른 사람과의 접촉이 적은 차량의 이용이 증가한 것으로 추정**
+
+<pre>
+<code>
+# 월별 합산 통행량 시각화
+plot_OD_traffic_by_time(dsrc_df, by='month', y_col='가상OBU_ID_COUNT', date_col='기준일자', title='월별 합산 통행량', figsize=(8,6))
+</code>
+</pre>
+
+![](https://user-images.githubusercontent.com/38639197/105141956-41ccb700-5b3d-11eb-9e52-cad8f0069b4a.png)
+
+
+* 2020년 1월은 설날(구정) 때문에 작년에 비해 통행량이 약 11% 증가
+* 반면 본격적으로 코로나 전파가 시작된 20년 2월 전월 대비 약 15% 감소
+* 그럼에도 불구하고 전년 동월 비슷한 통행량을 기록함
+* 이후 신천지, 이태원 클럽 등의 집단 감염이 발생함에도 불구하고 발권 OD 데이터, 교통카드 OD 데이터와는 달리 가파르게 증가
+* 특히 20년 5월의 경우, 전년 동월 대비 약 4% 증가
+
+[참고 기사]
+"차막힘 이유 있었다"...교통량, 코로나19 이전으로 복귀 -2020.7.13-
+http://www.insjournal.co.kr/news/articleView.html?idxno=2449
 
 
 <pre>
 <code>
+# 주차별 합산 통행량 시각화
+plot_OD_traffic_by_time(dsrc_df, by='weekofyear', y_col='가상OBU_ID_COUNT', date_col='기준일자', title='주차별 합산 통행량', figsize=(20,6))
 </code>
 </pre>
 
+![](https://user-images.githubusercontent.com/38639197/105142048-69bc1a80-5b3d-11eb-806c-30d5b49cf713.png)
+
+* DSRC 데이터의 주차별 통행량은 앞서 발권 OD 데이터의 주차별 통행인원과 유사도가 높음
+
+
+* 주 단위로 살펴볼 때, 2019년의 경우 6주차 경, 2020년의 경우 4주차 경에 설(구정) 연휴로 인해 통행인원이 급증함
+
+* 이후 신천지 집단감염 사태로 인해 코로나19가 급속도로 퍼진 9주차(2월 24일 이후)에는 전년 대비 통행인원이 급격히 감소함
+
+* 이후 코로나19 확산세가 위축되며 조금씩 증가하던 통행인원은 황금연휴가 포함된 18주차(4월 27일 이후)에 정점을 찍었다가 이태원 클럽 집단감염 사태 등으로 인해 다시 감소세에 접어듦
+
+
+* 발권 OD 데이터와 유사하게, 전국적 대확산을 초래한 신천지 사태와 이태원 클럽 사태 등 **대규모 집단감염이 발생하기 직전 주에 통행량이 증가**했음.
+
+* **7주차**의 경우 주간 통행량이 약 11.08백만 대로 전주 대비 2.3% 가량 증가했으며, 18주차의 경우 주간 통행량이 약 12.61백만 명으로 **전주 대비 약 9% 증가**했음
+
+
+### 5-2. 지역별 분석 - 특정 시/도에서 전국 각 지역으로 이동한 통행량
+
 <pre>
 <code>
+show_infection_case('Shincheonji Church')
+print('\n')
+tmp_traffic_df = plot_traffic_by_sido(dsrc_df, from_sido='대구광역시', date_range=['2020-01-01', '2020-06-01'], title='2020년 1~5월 시도별 대구발 통행량 (천 대)', divide_num=1000)
 </code>
 </pre>
+
+![](https://user-images.githubusercontent.com/38639197/105142209-a9830200-5b3d-11eb-881c-7979b8908b3b.png)
+
+* **대구에서 발생한 신천지 집단감염 사태는 경상남/북도와 경기도 지역으로 전파**가 높게 일어남
+* DSRC 데이터에서도 **대구발 통행량 상위 3위가 경북, 경남, 경기도 지역으로 정확히 일치**하는 것을 확인할 수 있음
+
+<pre>
+<code>
+show_infection_case('Itaewon Clubs')
+print('\n')
+tmp_traffic_df = plot_traffic_by_sido(dsrc_df, from_sido='서울특별시', date_range=['2020-01-01', '2020-06-01'], title='2020년 1~5월 시도별 서울발 통행량 (천 대)', divide_num=1000)
+</code>
+</pre>
+
+
+![](https://user-images.githubusercontent.com/38639197/105142342-d33c2900-5b3d-11eb-8f31-f21452d49664.png)
+
+* **서울에서 발생한 이태원 클럽 집단감염 사태는 같은 수도권에 속하는 경기/인천 지역에 더해 충청북도로 전파**가 높게 일어남
+* DSRC 데이터에서 **서울발 통행량 상위 4위 내에 해당 지역이 모두 포함**되는 것을 확인할 수 있음. 단 역시 통행량이 높게 나타난 충청북도에서는 관련 확진자가 발생하지 않았음
+
+<pre>
+<code>
+show_infection_case('Guro-gu Call Center')
+print('\n')
+tmp_traffic_df = plot_traffic_by_sido(dsrc_df, from_sido='서울특별시', date_range=['2020-01-01', '2020-06-01'], title='2020년 1~5월 시도별 서울발 통행량 (천 대)', divide_num=1000)
+</code>
+</pre>
+
+![](https://user-images.githubusercontent.com/38639197/105142582-1c8c7880-5b3e-11eb-952e-ccbd45d6754f.png)
+
+* **서울에서 발생한 구로구 집단감염 사태는 같은 수도권에 속하는 경기/인천 지역에 더해 충청북도로 전파**가 일어남
+* DSRC 데이터에서 **서울발 통행량 상위 4위 내에 해당 지역이 모두 포함**되는 것을 확인할 수 있음. 단 역시 통행량이 높게 나타난 충청남도에서는 관련 확진자가 발생하지 않았음
+
+<pre>
+<code>
+show_infection_case('Coupang Logistics Center')
+print('\n')
+tmp_traffic_df = plot_traffic_by_sido(dsrc_df, from_sido='경기도', date_range=['2020-01-01', '2020-06-01'], title='2020년 1~5월 시도별 경기발 통행량 (천 대)', divide_num=1000)
+</code>
+</pre>
+
+![](https://user-images.githubusercontent.com/38639197/105142727-4776cc80-5b3e-11eb-87cb-4de915157170.png)
+
+* **경기도에서 발생한 쿠팡 물류센터 집단감염 사태는 수도권 내에서 전파**가 집중됨
+* DSRC 데이터에서 **경기발 통행량 상위 2개 도시가 수도권 2개 시도로 정확히 일치**하는 것을 확인할 수 있음
+
+![](https://icon-library.net/images/insight-icon/insight-icon-27.jpg)
+
+### DSRC 데이터 분석 - 소결론
+
+* 차량을 이용한 통행량은 전년 대비 소폭 증가함.** 코로나19 확산 이후 타인과 접촉이 적은 자가용 등의 개인적 이동수단을 선호하는 경향이 반영**된 것으로 판단됨
+
+
+* 시기별로 보았을 때, 발권 OD 데이터와 유사하게 전국적인 대규모 집단감염이 발생하기 직전인 7주차와 18주차에 전주 대비 통행량이 증가함. **전주 대비 통행량이 급증한 주간에 대규모 집단감염 발생 위험이 높아진**다는 사실을 재차 확인할 수 있음
+
+
+* 지역별로 보았을 때, 발권 OD 데이터와 마찬가지로 특정 지역에서 집단감염이 발생하면 해당 지역과 교통 이동량이 높은 타 지역으로 지역 간 전파가 일어날 가능성이 높음. **한 지역에서 집단감염이 발생한 경우 해당 지역과 교통 이동량이 높은 지역에서 선제적으로 방역 대책을 세우는 것이 유효한 대응**일 수 있다는 사실을 재차 확인할 수 있음.
+
+
+## 6. 코로나 대확산 선행지표 개발
+
+* 이상의 시기별/지역별 분석을 통해, 지역(시/도) 간 통행량 데이터와 코로나19 확진자 수 데이터 사이의 관련성을 확인하였음
+* 이제 두 데이터 사이에서 발견된 관련성을 이용해, 시기별/지역별 코로나 대확산 선행지표를 제안하고자 함
+
+### 6-1. 시기별 선행지표 - 주차별 합산 통행 변화량
+
+* 통행량 데이터 분석에서 주차별 통행량과 주간 코로나19 확진자 수 사이의 관련성을 확인함
+* 보다 정확한 비교를 위해, 각 주차별 전주 대비 통행 변화량을 계산함
+  (전주 대비 통행 변화량 : 해당 주차의 통행량에서 전 주차의 통행량을 차감한 값)
+
+<pre>
+<code>
+# 발권 OD 데이터 주차별 전주 대비 통행 변화량 시각화
+tmp_df = get_weekly_traffic(ticket_df, y_col='TOTAL_TRFC_STF')
+tmp_df['pre_week_TRFC'] = [1] + tmp_df['TOTAL_TRFC_STF'].iloc[:-1].tolist()
+tmp_df['diff_rate_TRFC'] = tmp_df['TOTAL_TRFC_STF'].subtract(tmp_df['pre_week_TRFC'])
+
+plt.figure(figsize=(15, 6))
+barlist = plt.bar(tmp_df.iloc[1:].weekofyear, tmp_df.iloc[1:].diff_rate_TRFC, color='tab:blue')
+for x in [1, 4, 15]:
+  plt.text(x-0.5, tmp_df.loc[x+1, 'diff_rate_TRFC']+0.15, 'Warning!', color='red', fontweight='bold')
+  barlist[x].set_color('tab:red')
+plt.title('주차별 전주 대비 통행 변화량 (백만 명)')
+plt.xticks(rotation=45)
+plt.show()
+</code>
+</pre>
+
+![](https://user-images.githubusercontent.com/38639197/105143342-0fbc5480-5b3f-11eb-85b7-e1bbca7e3b16.png)
+
+* 각 주차별로 발권 OD 데이터에서 전국의 직전 주 대비 통행량의 변화량을 계산함
+* **직전 주 대비 통행량**은 분석 대상 범위 내에서 **4주차, 7주차, 18주차에 최고치**를 기록함
+* 8주차(신천지 사태)와 19주차(이태원 클럽 사태)에 각각 전국적 집단감염이 발발했다는 사실을 고려할 때, **주차별 발권 OD 변화량은 일종의 선행지표가 될 수 있음**을 시사함
+
+<pre>
+<code>
+# DSRC 데이터 주차별 전주 대비 통행 변화량 시각화
+tmp_df = get_weekly_traffic(dsrc_df, y_col='가상OBU_ID_COUNT', date_col='기준일자')
+tmp_df['pre_week_TRFC'] = [1] + tmp_df['가상OBU_ID_COUNT'].iloc[:-1].tolist()
+tmp_df['diff_rate_TRFC'] = tmp_df['가상OBU_ID_COUNT'].subtract(tmp_df['pre_week_TRFC'])
+
+plt.figure(figsize=(15, 6))
+barlist = plt.bar(tmp_df.iloc[1:].weekofyear, tmp_df.iloc[1:].diff_rate_TRFC, color='tab:blue')
+for x in [1, 12, 15]:
+  plt.text(x-0.5, tmp_df.loc[x+1, 'diff_rate_TRFC']+0.15, 'Warning!', color='red', fontweight='bold')
+  barlist[x].set_color('tab:red')
+plt.title('주차별 전주 대비 통행 변화량 (백만 대)')
+plt.xticks(rotation=45)
+plt.show()
+</code>
+</pre>
+
+![](https://user-images.githubusercontent.com/38639197/105143496-485c2e00-5b3f-11eb-9867-394750fd2f3b.png)
+
+* 각 주차별로 DSRC 데이터에서 전국의 직전 주 대비 통행량의 변화량을 계산함
+* **직전 주 대비 통행량**은 분석 대상 범위 내에서 **4주차, 15주차, 18주차에 최고치**를 기록함
+* 본 데이터는 19주차(이태원 클럽 사태)의 위험성을 반영하기는 하지만, 발권 OD 데이터만큼 전국적 집단 감염 발발과 관련성이 높다고 보기는 어려움
+* 그러나 **전국 시/도간 장거리 이동량을 반영하는 발권 OD 데이터와 유사성이 있기 때문에, 발권 OD 데이터를 보완하는 보조지표로 의미**가 있다고 생각됨
+
+### 6-2. 지역별 선행지표 - 시/도간 평균 통행량
+
+* 통행량 데이터 분석에서 **지역 간 통행량과 지역 간 집단감염 전파량 사이의 관련성**을 확인함
+* 발권 OD 데이터, 교통카드 OD 데이터, DSRC 데이터들의 가중평균인 **지역 간 연결성(지역 간 이동 통행량)**이라는 지표를 정의하여, 타 지역에 비해 서로 집단감염 전파 위험도가 높은 지역을 선별하고자 함
+* 이렇게 새롭게 정의된 '지역 간 연결성' 지표는, **특정 지역에서 집단감염 발생 시 우선적으로 방역 대책이 필요한 타 지역을 선정하는 데 활용**될 수 있음
+* 이를 통해 **특정 지역의 집단감염이 전국적인 대규모 집단감염으로 번지는 상황을 최소화**할 수 있음
+
+**< 지역 간 연결성(지역 간 이동 통행량 가중평균) 지표 계산을 위한 데이터 전처리 >**
+
+1. 육로가 없는 제주특별자치시를 제외하고, 전국 16개 시/도를 2개씩 묶은 지역 간 연결쌍 key 생성 (ex. 서울-경기, 서울-인천, 서울-강원, etc)
+2. 각 key 에 대한 교통 통행량(발권, 교통카드, DSRC)과 코로나19 확진자 수의 합계를 계산
+
+**< 지역 간 연결성(지역 간 이동 통행량 가중평균) 지표 계산을 위한 가중치 생성 >**
+
+* DSRC, 발권OD, 교통카드OD 데이터 간의 다중공선성 확인 후 적합한 선형회귀분석 진행 (Robust Regression)
+* 회귀분석 결과로 나온 가중치(weight)를 각 데이터에 곱해 하나의 통합 지표(**지역 간 연결성, "TOTAL_SCORE"**) 계산
+
+<pre>
+<code>
+# 시도 간 경로 집합 생성
+ticket_df['시도_집합'] = ticket_df.apply(lambda x: str(set(sorted([x['출발_시도명'], x['도착_시도명']]))), axis=1)
+card_df['시도_집합'] = card_df.apply(lambda x: str(set(sorted([x['출발_시도명'], x['도착_시도명']]))), axis=1)
+dsrc_df['시도_집합'] = dsrc_df.apply(lambda x: str(set(sorted([x['출발_시도_NM'], x['도착_시도_NM']]))), axis=1)
+
+# 시도 집합별 통행량
+ticket_df_grp = ticket_df.groupby('시도_집합')[['RLRD_TRFC_STF', 'ITCBUS_TRFC_STF', 'EXPBUS_TRFC_STF']].sum().reset_index()
+card_df_grp = card_df.groupby('시도_집합')['TRFC_STF'].sum().reset_index()
+dsrc_df_grp = dsrc_df.groupby('시도_집합')['가상OBU_ID_COUNT'].sum().reset_index()
+
+# 발권OD, 교통카드OD, DSRC 통합
+total_df = dsrc_df_grp.merge(ticket_df_grp, how='left', on='시도_집합')
+total_df = total_df.merge(card_df_grp, how='left', on='시도_집합')
+total_df.columns = ['시도_집합', 'DSRC', '발권OD_철도', '발권OD_시외버스', '발권OD_고속버스', '교통카드OD']
+
+# 시도_집합 전처리 & 정렬
+total_df['시도_집합'] = total_df['시도_집합'].apply(lambda x: sorted(re.sub(r"[\{\}\'\s]", "", x).split(',')))
+total_df = total_df.sort_values(by='시도_집합').reset_index(drop=True)
+total_df['시도_집합'] = total_df['시도_집합'].apply(lambda x: x * 2 if len(x) == 1 else x)
+total_df.fillna(0, inplace=True)
+for col in total_df.columns:
+    if col != '시도_집합':
+        total_df[col] = total_df[col].astype('int64')
+        
+display(total_df.head(2))
+</code>
+</pre>
+
+![](https://user-images.githubusercontent.com/38639197/105143859-c3254900-5b3f-11eb-9a0d-d3475bc67d83.png)
+
+<pre>
+<code>
+# 집단 감염 사례 (제주도 제외)
+big_case_df = big_case_df[~big_case_df['province'].isin(['제주도'])]
+
+# 시도명 key값 일치
+sido_correct = {'서울': '서울특별시', '부산': '부산광역시', '대구': '대구광역시', '광주': '광주광역시', 
+                '인천': '인천광역시', '대전': '대전광역시', '울산': '울산광역시', '세종': '세종특별자치시'}
+big_case_df['province'] = big_case_df['province'].apply(lambda x: sido_correct[x] if x in sido_correct.keys() else x)
+
+# 집단 감염 사례 원천 시도명 컬럼 생성
+big_case_sido = big_case_df[(big_case_df['city'] != '타도시')][['province', 'infection_case']].drop_duplicates().reset_index(drop=True)
+big_case_sido_dict = dict(zip(big_case_sido['infection_case'], big_case_sido['province']))
+big_case_df['infection_case_province'] = big_case_df['infection_case'].apply(lambda x: big_case_sido_dict[x])
+
+# 시도_집합 key 컬럼 생성
+big_case_df['시도_집합'] = big_case_df.apply(lambda x: str(set(sorted([x['province'], x['infection_case_province']]))), axis=1)
+
+# 시도_집합별 확진자 합
+big_case_df_grp = big_case_df.groupby('시도_집합')['confirmed'].sum().reset_index()
+
+# 시도_집합 리스트 변환 및 전처리
+big_case_df_grp['시도_집합'] = big_case_df_grp['시도_집합'].apply(lambda x: sorted(re.sub(r"[\{\}\'\s]", "", x).split(',')))
+big_case_df_grp = big_case_df_grp.sort_values(by='시도_집합').reset_index(drop=True)
+big_case_df_grp['시도_집합'] = big_case_df_grp['시도_집합'].apply(lambda x: x * 2 if len(x) == 1 else x)
+
+# Join을 위한 임시 테이블
+total_df_tmp = copy.deepcopy(total_df)
+total_df_tmp['시도_집합_str'] = total_df_tmp['시도_집합'].apply(lambda x: str(x))
+
+big_case_df_grp_tmp = copy.deepcopy(big_case_df_grp)
+big_case_df_grp_tmp['시도_집합_str'] = big_case_df_grp_tmp['시도_집합'].apply(lambda x: str(x))
+
+# 교통량 데이터 & 확진자 데이터 Join
+col_list = ['시도_집합_x', 'DSRC', '발권OD_철도', '발권OD_시외버스', '발권OD_고속버스', '교통카드OD', 'confirmed']
+result_df = total_df_tmp.merge(big_case_df_grp_tmp, how='left', on='시도_집합_str')[col_list].fillna(0)
+result_df.columns = ['시도_집합', 'DSRC', '발권OD_철도', '발권OD_시외버스', '발권OD_고속버스', '교통카드OD', '확진자']
+result_df = result_df[result_df['시도_집합'].apply(lambda x: False if len(set(x)) == 1 else True)]
+display(result_df.head())
+</code>
+</pre>
+
+![](https://user-images.githubusercontent.com/38639197/105143943-dfc18100-5b3f-11eb-86ed-0338620c2b5a.png)
+
+<pre>
+<code>
+display(result_df.drop(columns=['시도_집합', '확진자']).corr())
+sns.pairplot(result_df.drop(columns=['시도_집합', '확진자']))
+</code>
+</pre>
+
+![](https://user-images.githubusercontent.com/38639197/105144077-0bdd0200-5b40-11eb-9a5e-51c1bff1100d.png)
+
+![](https://user-images.githubusercontent.com/38639197/105144166-2adb9400-5b40-11eb-8676-7f295dfe2316.png)
+
+* 강한 다중공선성이 보이진 않으나, 강한 outlier들이 발견됨
+* outlier에 비교적 덜 민감한 Robust Regression 을 활용해, 각 통행량 데이터에 곱해줄 가중치 계산
+
+<pre>
+<code>
+# r squared 스코어, 5개의 교차검증 fold, 모델 계수 리스트 준비
+scores = np.zeros(5)
+cv = KFold(5, shuffle=True, random_state=0)
+coefficient_list = []
+
+# 교차 검증을 통한 Robust Regression weight 구하기
+df = result_df.drop(columns=['시도_집합'])
+for i, (idx_train, idx_test) in enumerate(cv.split(df)):
+    
+    # train, test 데이터
+    df_train = df.iloc[idx_train]
+    df_test = df.iloc[idx_test]
+    
+    # model 생성
+    model = HuberRegressor().fit(df_train.drop(columns='확진자'), df_train['확진자'])
+    
+    # 예측값 생성
+    pred = model.predict(df_test.drop(columns='확진자'))
+    
+    # train 데이터 R squared 측정
+    rsquared_train = model.score(df_train.drop(columns='확진자'), df_train['확진자'])
+    
+    # test 데이터 R squared 측정
+    rsquared_test = model.score(df_test.drop(columns='확진자'), df_test['확진자'])
+    
+    scores[i] = rsquared_test
+    print("학습 R2 = {:.8f}, 검증 R2 = {:.8f}".format(rsquared_train, rsquared_test))
+    print(f'model coefficient : {model.coef_}')
+    coefficient_list.append(model.coef_)
+    print('\n')
+</code>
+</pre>
+
+
+
+학습 R2 = 0.93362591, 검증 R2 = -0.03466389
+model coefficient : [-3.41864523e-07  5.30025473e-07  4.05932579e-07  3.10277869e-07
+  4.78627770e-07]
+
+
+학습 R2 = 0.11011424, 검증 R2 = -0.10294256
+model coefficient : [-6.95106750e-08  1.87082880e-07  6.57325113e-07  1.52488250e-07
+  4.70485432e-07]
+
+
+학습 R2 = 0.11193122, 검증 R2 = -0.04684233
+model coefficient : [ 1.46566833e-07  5.25020881e-07 -1.19115054e-07 -7.36860532e-08
+  4.58324583e-07]
+
+
+학습 R2 = 0.11134713, 검증 R2 = -0.05663990
+model coefficient : [-1.33964799e-07  6.34518442e-07  1.81650693e-07 -4.36803288e-08
+  4.69653059e-07]
+
+
+학습 R2 = 0.03592602, 검증 R2 = -2.26731610
+model coefficient : [-5.53727057e-07  5.16309887e-07  9.05203915e-07 -1.37879091e-07
+  1.32895471e-06]
+
+
+
+* 데이터가 적기 때문에 검증 R squared가 음으로 나옴
+* 그 중 학습 R squared가 높은 첫 번째 모델의 coefficient 선택
+
+
+<pre>
+<code>
+coefficient = coefficient_list[0]
+result_df['TOTAL_SCORE'] = result_df['DSRC']*coefficient[0] + result_df['발권OD_철도']*coefficient[1] + result_df['발권OD_시외버스']*coefficient[2] +\
+                           result_df['발권OD_고속버스']*coefficient[3] + result_df['교통카드OD']*coefficient[4]
+display(result_df.sort_values(by='TOTAL_SCORE', ascending=False).head())
+</code>
+</pre>
+
+![](https://user-images.githubusercontent.com/38639197/105144334-6bd3a880-5b40-11eb-90ab-103ab7163492.png)
+
+
+* 회귀모델에서 얻은 coefficient를 각각의 통행량 데이터에 곱해 합산한 값(가중평균)을 TOTAL_SCORE(지역 간 연결성)로 정의
+* 최종적으로 계산한 각 지역 간 연결쌍별 TOTAL_SCORE(지역 간 연결성) 지표는 코로나19 지역 간 전파량에 기반해 학습되음
+* 따라서, **TOTAL_SCORE(지역 간 연결성) 지표는 곧 지역 간 코로나 전파 위험도를 반영하는 지표**라고 할 수 있음
+
+
+<pre>
+<code>
+# 서울과 교통 연결성이 높은 Top 5 지역 정보
+tmp_sido = '서울특별시'
+tmp_val = 'TOTAL_SCORE'
+
+tmp_df = result_df.loc[ result_df.시도_집합.apply(lambda tmp_list : tmp_sido in tmp_list and tmp_list[0]!=tmp_list[1]),
+                       ['시도_집합', tmp_val] ].copy()
+tmp_df['시도_집합'] = tmp_df['시도_집합'].apply(lambda x : [i for i in x if i!=tmp_sido][0])
+display(tmp_df.head(5).reset_index(drop=True))
+
+
+# 각 시도별 서울과의 연결성 지도 - 용량 한계로 지도 캡쳐 이미지를 대신 출력
+tmp_gdf = merge_gdf(main_gdf=district_geo_df, value_df=tmp_df, right_on='시도_집합', divide_num=1)
+title, map1 = plot_choropleth_by_sido(tmp_gdf, value_col=tmp_val, sido_col='CTP_KOR_NM')
+map1.save(f'{title}.html')
+
+# 지도 파일에서 직접 캡쳐한 이미지 출력
+map_img = Image.open(f'{title}.png')
+plt.figure(figsize=(15, 20))
+plt.imshow(map_img)
+plt.show()
+</code>
+</pre>
+
+![](https://user-images.githubusercontent.com/38639197/105144476-a50c1880-5b40-11eb-8f4a-b78588960a62.png)
+
+* 서울과 '지역 간 연결성'이 높은 지역은 경기도, 인천 지역
+
+<pre>
+<code>
+# 대구와 교통 연결성이 높은 Top 5 지역 정보
+tmp_sido = '대구광역시'
+tmp_val = 'TOTAL_SCORE'
+
+tmp_df = result_df.loc[ result_df.시도_집합.apply(lambda tmp_list : tmp_sido in tmp_list and tmp_list[0]!=tmp_list[1]),
+                       ['시도_집합', tmp_val] ].copy()
+tmp_df['시도_집합'] = tmp_df['시도_집합'].apply(lambda x : [i for i in x if i!=tmp_sido][0])
+display(tmp_df.head(5).reset_index(drop=True))
+
+
+# 각 시도별 대구와의 연결성 지도 - 용량 한계로 지도 캡쳐 이미지를 대신 출력
+tmp_gdf = merge_gdf(main_gdf=district_geo_df, value_df=tmp_df, right_on='시도_집합', divide_num=1)
+title, map1 = plot_choropleth_by_sido(tmp_gdf, value_col=tmp_val, sido_col='CTP_KOR_NM')
+map1.save(f'{title}.html')
+
+# 지도 파일에서 직접 캡쳐한 이미지 출력
+map_img = Image.open(f'{title}.png')
+plt.figure(figsize=(15, 20))
+plt.imshow(map_img)
+plt.show()
+</code>
+</pre>
+
+![](https://user-images.githubusercontent.com/38639197/105144611-d5ec4d80-5b40-11eb-9612-7bfe9022b3bd.png)
+
+* 대구와 '지역 간 연결성'이 높은 지역은 경북, 서울 지역
+
+<pre>
+<code>
+# 대전과 교통 연결성이 높은 Top 5 지역 정보
+tmp_sido = '대전광역시'
+tmp_val = 'TOTAL_SCORE'
+
+tmp_df = result_df.loc[ result_df.시도_집합.apply(lambda tmp_list : tmp_sido in tmp_list and tmp_list[0]!=tmp_list[1]),
+                       ['시도_집합', tmp_val] ].copy()
+tmp_df['시도_집합'] = tmp_df['시도_집합'].apply(lambda x : [i for i in x if i!=tmp_sido][0])
+display(tmp_df.head(5).reset_index(drop=True))
+
+
+# 각 시도별 대전과의 연결성 지도 - 용량 한계로 지도 캡쳐 이미지를 대신 출력
+tmp_gdf = merge_gdf(main_gdf=district_geo_df, value_df=tmp_df, right_on='시도_집합', divide_num=1)
+title, map1 = plot_choropleth_by_sido(tmp_gdf, value_col=tmp_val, sido_col='CTP_KOR_NM')
+map1.save(f'{title}.html')
+
+# 지도 파일에서 직접 캡쳐한 이미지 출력
+map_img = Image.open(f'{title}.png')
+plt.figure(figsize=(15, 20))
+plt.imshow(map_img)
+plt.show()
+</code>
+</pre>
+
+![](https://user-images.githubusercontent.com/38639197/105144731-059b5580-5b41-11eb-86b5-d1290ba11e4e.png)
+
+대전과 '지역 간 연결성'이 높은 지역은 서울, 경기, 충남, 세종 지역
+
+
+## 7. 결론
+
+* 본 분석에서 코로나19 데이터와 전국 통행량 데이터를 분석함으로써 확인한 사실들은 아래와 같음
+
+1. 시기별로 보았을 때, **전 주 대비 교통량이 급증한 주간에 대규모 집단감염이 발생할 위험**이 높아졌다
+2. 지역별로 보았을 때, **대중교통/고속도로 이동량으로 확인되는 "지역 간 연결성"이 서로 높은 지역들은 "코로나19 지역 간 전파"가 발생할 위험** 또한 높아졌다.
+
+* 이상의 사실들을 바탕으로, 아래와 같은 지표들이 선제적 방역 대책을 수립하는 데 활용될 수 있을 것으로 기대됨
+
+**1. 주차별 직전 주 대비 교통 변화량 → 대규모 집단감염 발발 위험도 반영**
+**2. 지역별 타 지역과의 교통량(지역 간 연결성) → 집단감염 발발 시 전파 위험성이 높은 타 지역**
+
+
+* 현재 방역대책은 주로 집단감염이 발생한 이후에 확진자들의 동선을 중심으로 역추적하거나 과거 집단감염이 발생한 장소들을 소독하는 등 **사후적 대책**이 주를 이루고 있음. 코로나19의 증상 발현이 감염 이후 1~2주라는 점을 고려한다면 확진자들이 집단적으로 증세를 보인 시점 이후에 적용되는 현 대책들은 한계가 있을 수 밖에 없으며, 수행 시간도 많이 소요되는 것들이 다수임.
+
+* 본 지표들이 완벽한 예측 지표라고 할 수는 없어도, 매주 **전주 대비 통행량의 변화를 모니터링** 하거나 지역 간 이동 교통량(지역 간 연결성)을 모니터링함으로써 아래의 대시보드 사례처럼 일종의 사전 경보 체계(대시보드)로 활용될 수 있음
+
+* 향후 시군구, 읍면동까지 세부적으로 연결된 교통량 데이터와 최근 광화문발 집단 감염 데이터를 확보하여 반영한다면, 코로나19와 교통량 간의 면밀한 관계를 파악할 수 있는 통합 대시보드 발전 가능
+
+* 이상의 사전적 지표들을 참고해 **시기적, 지역적인 선제적 방역 대책**이 적용된다면, 추후 국지적 집단감염 발발 시 전국 단위로** 퍼져나갈 가능성을 줄이는 데** **기여**할 것으로 기대됨
+
+
+### 코로나19 대시보드 사례
+
+![](https://www.esrikr.com/wp-content/uploads/2020/03/%ED%95%9C%EA%B5%AD-%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C.jpg)
+
+출처: https://www.esrikr.com/blog/corona-virus-korean-dashboard/
+
+'본 저작물의 저작권은 Apache License v2.0을 따릅니다'
